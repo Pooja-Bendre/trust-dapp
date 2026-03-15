@@ -1,0 +1,444 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables */
+:root {
+  --white: #FFFFFF;
+  --off-white: #F8F7F4;
+  --cream: #F2EFE9;
+  --black: #0A0A0A;
+  --charcoal: #1A1A2E;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --gold-dark: #A8860A;
+  --gold-gradient: linear-gradient(135deg, #D4AF37, #F0D060, #A8860A);
+  --emerald: #10B981;
+  --ruby: #EF4444;
+  --sapphire: #3B82F6;
+  --amber: #F59E0B;
+  --text-primary: #0A0A0A;
+  --text-secondary: #4A4A5A;
+  --text-muted: #8A8A9A;
+  --border: #E8E4DC;
+  --card-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  --card-shadow-hover: 0 12px 48px rgba(0,0,0,0.12);
+  --gold-shadow: 0 4px 24px rgba(212,175,55,0.25);
+}
+
+/* Dark Mode Variables */
+.dark {
+  --white: #1A1A1A;
+  --off-white: #111111;
+  --cream: #1A1A1A;
+  --black: #F0F0F0;
+  --text-primary: #F0F0F0;
+  --text-secondary: #B0B0B0;
+  --text-muted: #707070;
+  --border: #2A2A2A;
+  --card-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --card-shadow-hover: 0 12px 48px rgba(0,0,0,0.6);
+}
+
+/* Dark mode card override - ensure cards are visible against dark bg */
+.dark .card {
+  background: #1e1e2e;
+  border-color: #2A2A3A;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--white);
+  color: var(--text-primary);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Typography */
+.heading-hero {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heading-lg {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.heading-md {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Gold Gradient Text */
+.text-gold-gradient {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button Styles */
+.btn-primary {
+  background: var(--gold-gradient);
+  color: white;
+  border-radius: 9999px;
+  padding: 14px 32px;
+  font-weight: 600;
+  box-shadow: var(--gold-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+  box-shadow: 0 8px 32px rgba(212,175,55,0.35);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: white;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  border-radius: 9999px;
+  padding: 12px 28px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-secondary:hover {
+  background: var(--gold);
+  color: white;
+  transform: scale(1.02);
+}
+
+.dark .btn-secondary {
+  background: transparent;
+  color: var(--gold);
+}
+
+.dark .btn-secondary:hover {
+  background: var(--gold);
+  color: white;
+}
+
+/* Card Styles */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 32px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--cream);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gold-gradient);
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Badge Styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-gold {
+  background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(240,208,96,0.1));
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+}
+
+.badge-emerald {
+  background: rgba(16,185,129,0.1);
+  border: 1px solid var(--emerald);
+  color: #047857;
+}
+
+.badge-ruby {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid var(--ruby);
+  color: #B91C1C;
+}
+
+.badge-amber {
+  background: rgba(245,158,11,0.1);
+  border: 1px solid var(--amber);
+  color: #B45309;
+}
+
+.badge-sapphire {
+  background: rgba(59,130,246,0.1);
+  border: 1px solid var(--sapphire);
+  color: #1E40AF;
+}
+
+/* Glow Effects */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212,175,55,0.4);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16,185,129,0.4);
+}
+
+/* Ticker Animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.ticker-content {
+  animation: ticker 30s linear infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--cream) 25%,
+    var(--off-white) 50%,
+    var(--cream) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--off-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+/* Selection */
+::selection {
+  background: var(--gold);
+  color: white;
+}
+
+/* Focus Styles */
+*:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Backdrop Blur */
+.backdrop-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gradient Backgrounds */
+.bg-gold-gradient {
+  background: var(--gold-gradient);
+}
+
+/* Trust Meter Ring */
+@keyframes drawRing {
+  from {
+    stroke-dashoffset: 283;
+  }
+}
+
+.trust-ring {
+  animation: drawRing 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Flip Animation for Countdown */
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.flip-card {
+  animation: flip 0.6s ease-in-out;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  .card {
+    padding: 24px;
+  }
+  
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none;
+  }
+}
+
+/* Utility Classes */
+.section-padding {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 48px 0;
+  }
+}
+
+.container-custom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Status Indicators */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.active {
+  background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
+}
+
+.status-dot.warning {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+.status-dot.error {
+  background: var(--ruby);
+  box-shadow: 0 0 8px var(--ruby);
+}
+
+/* Smooth Transitions */
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Page Transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}

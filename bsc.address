@@ -1,0 +1,29 @@
+# BSC Contract Addresses
+# Network: BSC Testnet (Chain ID: 97)
+# Deployed: February 2026
+# Explorer: https://testnet.bscscan.com
+
+TrustLaunch (Main Contract)
+Address: 0x_PASTE_YOUR_TRUSTLAUNCH_ADDRESS_HERE
+Explorer: https://testnet.bscscan.com/address/0x_PASTE_HERE
+Transactions: https://testnet.bscscan.com/address/0x_PASTE_HERE#transactions
+
+CollateralVault
+Address: 0x_PASTE_YOUR_VAULT_ADDRESS_HERE
+Explorer: https://testnet.bscscan.com/address/0x_PASTE_HERE
+
+PredictionMarket
+Address: 0x_PASTE_YOUR_PREDICTION_ADDRESS_HERE
+
+Explorer: https://testnet.bscscan.com/address/0x_PASTE_HERE
+
+MilestoneOracle
+Address: 0x_PASTE_YOUR_ORACLE_ADDRESS_HERE
+Explorer: https://testnet.bscscan.com/address/0x_PASTE_HERE
+
+# Verified Transactions (Hackathon Proof)
+# Transaction 1 - Collateral Lock:
+TX1: https://testnet.bscscan.com/tx/0x_PASTE_TX1_HERE
+
+# Transaction 2 - Investment Made:
+TX2: https://testnet.bscscan.com/tx/0x_PASTE_TX2_HERE

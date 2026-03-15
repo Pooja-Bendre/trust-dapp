@@ -1,0 +1,44 @@
+{
+  "name": "trustlaunch",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "compile": "hardhat compile",
+    "deploy:testnet": "hardhat run scripts/deploy.cjs --network bscTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.cjs --network bscMainnet"
+  },
+  "dependencies": {
+    "@headlessui/react": "^1.7.17",
+    "@sumsub/websdk-react": "^2.6.1",
+    "@worldcoin/idkit": "^1.5.0",
+    "canvas-confetti": "^1.9.2",
+    "ethers": "^6.9.0",
+    "framer-motion": "^10.16.16",
+    "lucide-react": "^0.294.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^6.20.1",
+    "recharts": "^2.10.3"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^4.9.6",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "dotenv": "^16.3.1",
+    "hardhat": "^2.19.2",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "vite": "^5.0.8"
+  }
+}
